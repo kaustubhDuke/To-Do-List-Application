@@ -35,3 +35,42 @@ def view_tasks():
         print("No tasks available.")
 
 
+# Function to mark a task as completed
+
+def mark_completed():
+    view_tasks()
+    try:
+        task_num = int(input("Enter the task number to mark as completed: ")) - 1
+        if 0 <= task_num < len(tasks):
+            tasks[task_num]['completed'] = True
+            print(f"Task '{tasks[task_num]['description']}' marked as completed!")
+        else:
+            print("Invalid input. Please enter a number.")
+
+
+# Function to update a task
+
+def update_task():
+    view_tasks()
+    try:
+        task_num = int(input("Enter the task number to update: ")) - 1
+        if 0 <= task_num < len(tasks):
+            description = input("Enter new task  description (press Enter to skip): ")
+            due_date = input("Enter new due date (press Enter to skip): ")
+
+            if description:
+                tasks[task_num]["description"] = description
+            if due_date:
+                tasks[task_num]["due_date"] = due_date
+
+            print(f"Task'{tasks[task_num]['description']}' updated successfully!")
+        else:
+            print("Invalid task number.")
+
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+
+
+# Function to delete a task
+
