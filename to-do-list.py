@@ -74,3 +74,67 @@ def update_task():
 
 # Function to delete a task
 
+def delete_task():
+    view_tasks()
+    try:
+        task_num = int(input("Enter the task number to delete: ")) - 1
+        if 0 <= task_num < len(tasks):
+            removed_task = tasks.pop(task_num)
+            print(f"Task '{removed_task['description']}' deleted.")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Invalid inout. Please enter a number.")
+
+
+# Function to save tasks to a file
+
+def save_to_file():
+    with open("tasks.txt", "w") as file:
+        for task in tasks:
+            file.write(f"{task['description']}, {task['due_date']}, {task['completed']}\n")
+    print("Tasks saved to file!")
+
+
+# Function to load tasks from a file
+
+def load_from_file():
+    if os.path.exists("tasks.txt"):
+        with open("tasks.txt","r") as file:
+            for line in  file:
+                description, due_date, completed = line.strip().split(",")
+                tasks.append({"description": description, "due_date": due_date, "completed": completed == "True"})
+        print("Tasks loaded from file!")
+    else:
+        print("No saved tasks found.")
+
+
+# Main Program Loop
+
+def main():
+    while True:
+        menu()
+        choice = input("Choose an option: ")
+        match choice:
+        case '1':
+            add_task()
+        case '2':
+            view_tasks()
+        case '3':
+            mark_completed()
+        case '4':
+            update_task()
+        case '5':
+            delete_task()
+        case '6':
+            save_to_file()
+        case '7':
+            load_from_file()
+        case '8':
+            print("Goodbye!")
+            break
+        case _:
+            print("Invalid choice, please try again.")
+
+if __name__ == "__main__":
+    main()
