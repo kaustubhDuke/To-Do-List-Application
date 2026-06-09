@@ -46,6 +46,9 @@ def mark_completed():
             print(f"Task '{tasks[task_num]['description']}' marked as completed!")
         else:
             print("Invalid input. Please enter a number.")
+    
+    except ValueError:
+        print("Invalid input. Please enter a number.")
 
 
 # Function to update a task
@@ -66,7 +69,6 @@ def update_task():
             print(f"Task'{tasks[task_num]['description']}' updated successfully!")
         else:
             print("Invalid task number.")
-
     except ValueError:
         print("Invalid input. Please enter a number.")
 
@@ -116,25 +118,25 @@ def main():
         menu()
         choice = input("Choose an option: ")
         match choice:
-        case '1':
-            add_task()
-        case '2':
-            view_tasks()
-        case '3':
-            mark_completed()
-        case '4':
-            update_task()
-        case '5':
-            delete_task()
-        case '6':
-            save_to_file()
-        case '7':
-            load_from_file()
-        case '8':
-            print("Goodbye!")
-            break
-        case _:
-            print("Invalid choice, please try again.")
+            case '1':
+                add_task()
+            case '2':
+                view_tasks()
+            case '3':
+                mark_completed()
+            case '4':
+                update_task()
+            case '5':
+                delete_task()
+            case '6':
+                save_to_file()
+            case '7':
+                load_from_file()
+            case '8':
+                print("Goodbye!")
+                break
+            case _:
+                print("Invalid choice, please try again.")
 
 if __name__ == "__main__":
     main()
